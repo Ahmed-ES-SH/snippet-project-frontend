@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod/v4";
-import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { useLocale } from "@/app/hooks/global/useLocale";
 import AuthFooter from "@/app/components/UI/AuthFooter";
 import AuthBrandHeader from "@/app/components/UI/AuthBrandHeader";
 import {
@@ -17,8 +15,7 @@ import {
 } from "./";
 import { login } from "@/app/helpers/website/login.helper";
 import { ApiError } from "@/app/helpers/global/globalRequest";
-import { api } from "@/app/lib/Client";
-import { AUTH_API } from "@/app/constants/auth.api";
+import { useTranslation } from "@/app/hooks/global/useTranslation";
 
 const loginSchema = z.object({
   email: z.email(),
@@ -29,15 +26,14 @@ const loginSchema = z.object({
 export type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
-  const locale = useLocale();
-  const t = getTranslations(locale, "Login") as Record<string, string>;
+  const t = useTranslation("Login");
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
     control,
     handleSubmit,
     register,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "", persist: false },
@@ -72,7 +68,7 @@ export default function LoginForm() {
 
   return (
     <section className="flex-1  flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
-      <div className="w-full max-w-[400px] space-y-lg">
+      <div className="w-full max-w-100 space-y-lg">
         <AuthBrandHeader description={t.accessVaultDescription} />
 
         <form className="space-y-lg" onSubmit={handleSubmit(onSubmit)}>
@@ -149,12 +145,7 @@ export default function LoginForm() {
           googleLabel={t.signInWithGoogle}
         />
 
-        <AuthFooter
-          links={[
-            { label: t.securityProtocol, href: "#" },
-            { label: t.createAccount, href: "/signup" },
-          ]}
-        />
+        <AuthFooter links={[{ label: t.createAccount, href: "/signup" }]} />
       </div>
     </section>
   );

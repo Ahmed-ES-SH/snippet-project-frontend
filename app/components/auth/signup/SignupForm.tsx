@@ -57,7 +57,7 @@ export default function SignupForm() {
   };
 
   return (
-    <section className="w-full max-w-3xl mt-16 px-md py-lg md:p-gutter">
+    <section className="w-full max-w-2xl mt-16 px-md py-lg md:p-gutter">
       <div className="bg-surface-container-low border border-outline-warm rounded-sm p-lg md:p-xl">
         <AuthBrandHeader description={t.establishSecureArchive} />
 

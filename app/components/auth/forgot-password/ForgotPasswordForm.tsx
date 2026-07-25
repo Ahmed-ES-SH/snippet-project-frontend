@@ -23,7 +23,7 @@ type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
 export default function ForgotPasswordForm() {
   const locale = useLocale();
   const t = getTranslations(locale, "ForgotPassword") as Record<string, string>;
-  const [step, setStep] = useState<"form" | "success">("form");
+  const [step, setStep] = useState<"form" | "success">("success");
 
   const {
     control,
@@ -41,8 +41,8 @@ export default function ForgotPasswordForm() {
 
   if (step === "success") {
     return (
-      <section className="flex-1  flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
-        <div className="w-full max-w-[400px]">
+      <section className="flex-1 min-h-screen flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
+        <div className="w-full max-w-100">
           <AuthBrandHeader description={t.subheading} />
           <AnimatePresence mode="wait">
             <ForgotPasswordSuccess
@@ -57,7 +57,7 @@ export default function ForgotPasswordForm() {
 
   return (
     <section className="flex-1 h-screen flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
-      <div className="w-full max-w-[400px] space-y-lg">
+      <div className="w-full max-w-100 space-y-lg">
         <AuthBrandHeader description={t.subheading} />
 
         <form className="space-y-lg" onSubmit={handleSubmit(onSubmit)}>
@@ -84,12 +84,7 @@ export default function ForgotPasswordForm() {
           />
         </form>
 
-        <AuthFooter
-          links={[
-            { label: t.securityProtocol, href: "#" },
-            { label: t.signIn, href: "/login" },
-          ]}
-        />
+        <AuthFooter links={[{ label: t.signIn, href: "/login" }]} />
       </div>
     </section>
   );

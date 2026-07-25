@@ -1,9 +1,7 @@
 import {
-  NotFoundHeader,
   NotFoundHero,
   FaultLogWidget,
   SystemPulseWidget,
-  NotFoundFooter,
 } from "./components/website/not-found/index";
 
 export default function NotFound() {
