@@ -23,7 +23,7 @@ type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
 export default function ForgotPasswordForm() {
   const locale = useLocale();
   const t = getTranslations(locale, "ForgotPassword") as Record<string, string>;
-  const [step, setStep] = useState<"form" | "success">("success");
+  const [step, setStep] = useState<"form" | "success">("form");
 
   const {
     control,

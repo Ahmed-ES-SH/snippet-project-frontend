@@ -3,6 +3,7 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { getSharedMetadata } from "@/app/helpers/global/getSharedMetadata";
 import { ParamsLocaleType } from "@/app/hooks/global/useLocale";
 import LoginForm from "@/app/components/auth/login/LoginForm";
+import ScrollReveal from "@/app/components/website/home/ScrollReveal";
 
 export async function generateMetadata({
   params,
@@ -26,8 +27,10 @@ export async function generateMetadata({
 
 export default async function LoginPage() {
   return (
-    <main className="grow flex pt-16 items-center justify-center overflow-hidden">
-      <LoginForm />
-    </main>
+    <ScrollReveal>
+      <main className="grow flex pt-16 items-center justify-center overflow-hidden">
+        <LoginForm />
+      </main>
+    </ScrollReveal>
   );
 }

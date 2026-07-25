@@ -265,6 +265,18 @@
     "errorPasswordTooShort": "Password must be at least 8 characters",
     "errorConfirmPasswordRequired": "Please confirm your password"
   },
+  "VerifyEmail": {
+    "title": "SnippetVault | Email Verification",
+    "description": "Verify your email address to activate your SnippetVault account.",
+    "subheading": "We're verifying your email address. This will only take a moment.",
+    "verifyingMessage": "Authenticating your verification token. Please wait while we confirm your email address.",
+    "verifiedTitle": "EMAIL_VERIFIED",
+    "verifiedMessage": "Your email address has been successfully verified. You can now sign in to access your vault.",
+    "errorTitle": "VERIFICATION_FAILED",
+    "errorMessage": "The verification token is invalid or has expired. Please request a new verification link.",
+    "returnToVault": "Return to Vault",
+    "signIn": "Sign In"
+  },
   "NotFound": {
     "errorBadge": "SYSTEM_INTERRUPTION // ERR_404",
     "title": "404",
@@ -291,5 +303,52 @@
     "documentation": "Documentation",
     "apiReference": "API Reference",
     "securityLogs": "Security Logs"
+  },
+  "Cli": {
+    "hero": {
+      "title": "Your snippets. Anywhere.",
+      "description": "The Snippet Manager CLI brings your entire library to your terminal. Search, create, edit, and manage snippets without leaving your workflow.",
+      "installCommand": "npm install -g snippet-manager/cli",
+      "viewGuide": "View installation guide"
+    },
+    "features": {
+      "search": {
+        "title": "Search Anywhere",
+        "description": "Find snippets instantly with fuzzy search."
+      },
+      "create": {
+        "title": "Create & Edit",
+        "description": "Create new snippets or edit existing ones on the go."
+      },
+      "sync": {
+        "title": "Sync Everywhere",
+        "description": "All changes are synced with your account."
+      },
+      "tag": {
+        "title": "Tag & Organize",
+        "description": "Manage tags and keep your snippets organized."
+      },
+      "share": {
+        "title": "Share Easily",
+        "description": "Generate share links and publish snippets."
+      },
+      "favorites": {
+        "title": "Favorites",
+        "description": "Add or remove snippets from your favorites."
+      }
+    },
+    "trusted": {
+      "title": "Trusted by developers worldwide",
+      "description": "Join thousands of developers who use Snippet Manager to supercharge their daily workflow.",
+      "viewGithub": "View on GitHub",
+      "developers": "Developers"
+    },
+    "footer": {
+      "documentation": "Documentation",
+      "github": "GitHub",
+      "changelog": "Changelog",
+      "status": "Status",
+      "copyright": "© 2026 Snippet Manager. All rights reserved."
+    }
   }
 }
