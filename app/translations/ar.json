@@ -29,7 +29,7 @@
     "identityEmail": "Identity_Email",
     "emailPlaceholder": "developer@snippetvault.core",
     "accessKey": "Access_Key",
-    "keyRecovery": "Key_Recovery?",
+    "keyRecovery": "Forgot Password ?",
     "passwordPlaceholder": "••••••••••••",
     "persistSession": "Persist_Session",
     "signIn": "Sign In",

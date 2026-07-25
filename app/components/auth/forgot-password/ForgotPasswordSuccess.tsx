@@ -18,7 +18,7 @@ export default function ForgotPasswordSuccess({
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
-      className="flex flex-col items-center text-center space-y-lg py-xl"
+      className="flex flex-col items-center text-center w-full space-y-lg py-xl"
     >
       <div className="w-16 h-16 rounded-full bg-solar-orange/10 border border-solar-orange/30 flex items-center justify-center">
         <FaShieldAlt className="w-8 h-8 text-solar-orange" />
@@ -33,8 +33,8 @@ export default function ForgotPasswordSuccess({
         </p>
       </div>
 
-      <div className="bg-surface-lowest border border-outline-variant rounded-sm p-md w-full max-w-[320px]">
-        <p className="font-code-md text-code-md text-on-surface-variant">
+      <div className="bg-surface-lowest border border-outline-variant rounded-sm p-md  max-w-3xl flex flex-col gap-sm">
+        <p className="font-code-md lg:whitespace-nowrap text-code-md text-on-surface-variant">
           {">"} Recovery coordinates transmitted to endpoint
         </p>
         <p className="font-code-md text-code-md text-on-surface-variant">

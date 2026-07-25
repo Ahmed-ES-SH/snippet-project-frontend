@@ -5,8 +5,6 @@ import { AnimatePresence } from "framer-motion";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod/v4";
-import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { useLocale } from "@/app/hooks/global/useLocale";
 import PrimaryButton from "@/app/components/UI/PrimaryButton";
 import AuthBrandHeader from "@/app/components/UI/AuthBrandHeader";
 import AuthFooter from "@/app/components/UI/AuthFooter";
@@ -14,6 +12,7 @@ import ResetPasswordNewField from "./ResetPasswordNewField";
 import ResetPasswordConfirmField from "./ResetPasswordConfirmField";
 import ResetPasswordSuccess from "./ResetPasswordSuccess";
 import { FaKey } from "react-icons/fa";
+import { useTranslation } from "@/app/hooks/global/useTranslation";
 
 const resetPasswordSchema = z
   .object({
@@ -27,8 +26,7 @@ const resetPasswordSchema = z
 type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
 
 export default function ResetPasswordForm() {
-  const locale = useLocale();
-  const t = getTranslations(locale, "ResetPassword") as Record<string, string>;
+  const t = useTranslation("ResetPassword");
   const [step, setStep] = useState<"form" | "success">("form");
 
   const {
@@ -48,7 +46,7 @@ export default function ResetPasswordForm() {
   if (step === "success") {
     return (
       <section className="flex-1 flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
-        <div className="w-full max-w-[400px]">
+        <div className="w-full max-w-100">
           <AuthBrandHeader description={t.subheading} />
           <AnimatePresence mode="wait">
             <ResetPasswordSuccess
@@ -63,7 +61,7 @@ export default function ResetPasswordForm() {
 
   return (
     <section className="flex-1 h-screen flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
-      <div className="w-full max-w-[400px] space-y-lg">
+      <div className="w-full max-w-100 space-y-lg">
         <AuthBrandHeader description={t.subheading} />
 
         <form className="space-y-lg" onSubmit={handleSubmit(onSubmit)}>
@@ -106,12 +104,7 @@ export default function ResetPasswordForm() {
           />
         </form>
 
-        <AuthFooter
-          links={[
-            { label: t.securityProtocol, href: "#" },
-            { label: t.signIn, href: "/login" },
-          ]}
-        />
+        <AuthFooter links={[{ label: t.signIn, href: "/login" }]} />
       </div>
     </section>
   );
