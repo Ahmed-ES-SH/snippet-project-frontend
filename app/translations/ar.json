@@ -265,6 +265,18 @@
     "errorPasswordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
     "errorConfirmPasswordRequired": "يرجى تأكيد كلمة المرور"
   },
+  "VerifyEmail": {
+    "title": "SnippetVault | التحقق من البريد الإلكتروني",
+    "description": "قم بالتحقق من عنوان بريدك الإلكتروني لتفعيل حساب SnippetVault الخاص بك.",
+    "subheading": "جارٍ التحقق من عنوان بريدك الإلكتروني. لن يستغرق الأمر سوى لحظة.",
+    "verifyingMessage": "جارٍ مصادقة رمز التحقق الخاص بك. يرجى الانتظار حتى ن أكد عنوان بريدك الإلكتروني.",
+    "verifiedTitle": "تم التحقق من البريد الإلكتروني",
+    "verifiedMessage": "تم التحقق من عنوان بريدك الإلكتروني بنجاح. يمكنك الآن تسجيل الدخول للوصول إلى خزنتك.",
+    "errorTitle": "فشل التحقق",
+    "errorMessage": "رمز التحقق غير صالح أو منتهي الصلاحية. يرجى طلب رابط تحقق جديد.",
+    "returnToVault": "العودة إلى الخزنة",
+    "signIn": "تسجيل الدخول"
+  },
   "NotFound": {
     "errorBadge": "SYSTEM_INTERRUPTION // ERR_404",
     "title": "404",
@@ -291,5 +303,52 @@
     "documentation": "التوثيق",
     "apiReference": "مرجع API",
     "securityLogs": "سجلات الأمان"
+  },
+  "Cli": {
+    "hero": {
+      "title": "مقتطفاتك. في أي مكان.",
+      "description": "أداة CLI لإدارة المقتطفات تجلب مكتبتك الكاملة إلى الطرفية. ابحث وأنشئ وحرر وأدر المقتطفات دون مغادرة سير عملك.",
+      "installCommand": "npm install -g snippet-manager/cli",
+      "viewGuide": "عرض دليل التثبيت"
+    },
+    "features": {
+      "search": {
+        "title": "ابحث في أي مكان",
+        "description": "اعثر على المقتطفات فورًا مع البحث الضبابي."
+      },
+      "create": {
+        "title": "أنشئ وحرر",
+        "description": "أنشئ مقتطفات جديدة أو حذف الموجودة أثناء التنقل."
+      },
+      "sync": {
+        "title": "زامن في كل مكان",
+        "description": "جميع التغييرات متزامنة مع حسابك."
+      },
+      "tag": {
+        "title": "صنف ونظّم",
+        "description": "أدر العلامات وحافظ على تنظيم مقتطفاتك."
+      },
+      "share": {
+        "title": "شارك بسهولة",
+        "description": "أنشئ روابط مشاركة وانشر المقتطفات."
+      },
+      "favorites": {
+        "title": "المفضلة",
+        "description": "أضف أو أزل المقتطفات من المفضلة."
+      }
+    },
+    "trusted": {
+      "title": "موثوق من قبل المطورين حول العالم",
+      "description": "انضم إلى آلاف المطورين الذين يستخدمون Snippet Manager لتعزيز سير عملهم اليومي.",
+      "viewGithub": "عرض على GitHub",
+      "developers": "المطورون"
+    },
+    "footer": {
+      "documentation": "التوثيق",
+      "github": "GitHub",
+      "changelog": "سجل التغييرات",
+      "status": "الحالة",
+      "copyright": "© 2026 Snippet Manager. جميع الحقوق محفوظة."
+    }
   }
 }

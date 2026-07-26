@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
-import Link from "next/link";
+import LoginLink from "../../UI/LoginLink";
 
 interface ResetPasswordSuccessProps {
   message: string;
@@ -45,12 +45,7 @@ export default function ResetPasswordSuccess({
         </p>
       </div>
 
-      <Link
-        href="/login"
-        className="font-label-md text-label-md text-on-surface-variant/60 hover:text-solar-orange transition-colors uppercase"
-      >
-        {returnLabel}
-      </Link>
+      <LoginLink signInLabel={returnLabel} />
     </motion.div>
   );
 }

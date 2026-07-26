@@ -2,8 +2,6 @@ import { Metadata } from "next";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { getSharedMetadata } from "@/app/helpers/global/getSharedMetadata";
 import { LocaleType } from "@/app/hooks/global/useLocale";
-import HeroSection from "@/app/components/website/home/HeroSection";
-import HeroParallax from "@/app/components/website/home/HeroParallax";
 import ScrollReveal from "@/app/components/website/home/ScrollReveal";
 import StatStrip from "@/app/components/website/home/StatStrip";
 import FeatureGrid from "@/app/components/website/home/FeatureGrid";
@@ -45,10 +43,9 @@ export default async function HomePage({
 
   return (
     <main className="pt-16">
-      {/*<HeroParallax>
-        <HeroSection locale={locale as LocaleType} />
-      </HeroParallax>*/}
-      <Hero />
+      <ScrollReveal>
+        <Hero />
+      </ScrollReveal>
       <ScrollReveal>
         <StatStrip locale={locale as LocaleType} />
       </ScrollReveal>

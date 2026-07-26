@@ -21,7 +21,7 @@ export default async function Navbar({ locale }: NavbarProps) {
       className="fixed top-0 w-full bg-surface-container-low border-b border-outline-variant z-50 flex justify-between items-center px-margin-desktop h-16"
       aria-label="Main navigation"
     >
-      <div className="flex items-center gap-lg">
+      <Link href="/" className="flex items-center gap-lg">
         <Image
           src="/logo.png"
           alt="SnippetVault"
@@ -30,7 +30,7 @@ export default async function Navbar({ locale }: NavbarProps) {
           className="w-32"
           priority
         />
-      </div>
+      </Link>
       <div className="flex items-center gap-md">
         {isAuthenticated && (
           <div className="hidden lg:flex items-center bg-surface-lowest rounded-sm px-md h-10 border border-outline-variant focus-within:border-solar-orange transition-colors">
