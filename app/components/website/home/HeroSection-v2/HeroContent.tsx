@@ -4,6 +4,7 @@ import { HiArrowRight, HiBolt, HiCommandLine } from "react-icons/hi2";
 
 import { SearchBar } from "./SearchBar";
 import { StatsBar } from "./StatsBar";
+import Link from "next/link";
 
 export function HeroContent() {
   return (
@@ -44,10 +45,13 @@ export function HeroContent() {
           <HiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
         </button>
 
-        <button className="inline-flex h-11 items-center justify-center gap-3 rounded-lg border border-[#52443E] bg-[#1A1B22] px-6 text-sm font-semibold text-[#ECE0DC] transition-colors duration-300 hover:border-[#AB897D] hover:bg-[#2A2422] sm:h-12 sm:px-8 sm:text-base">
+        <Link
+          href={`/cli`}
+          className="inline-flex h-11 items-center justify-center gap-3 rounded-lg border border-[#52443E] bg-[#1A1B22] px-6 text-sm font-semibold text-[#ECE0DC] transition-colors duration-300 hover:border-[#AB897D] hover:bg-[#2A2422] sm:h-12 sm:px-8 sm:text-base"
+        >
           <HiCommandLine />
-          Live Demo
-        </button>
+          Check CLI
+        </Link>
       </div>
 
       {/* Small Trust Row */}

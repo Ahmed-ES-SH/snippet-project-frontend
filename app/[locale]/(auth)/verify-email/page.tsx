@@ -22,17 +22,17 @@ export async function generateMetadata({
 
 interface VerifyEmailPageProps {
   params: ParamsLocaleType;
-  searchParams: Promise<{ token?: string; e?: string }>;
+  searchParams: Promise<{ token?: string; email?: string }>;
 }
 
 export default async function VerifyEmailPage({
   searchParams,
 }: VerifyEmailPageProps) {
-  const { token = "", e = "" } = await searchParams;
+  const { token = "", email } = await searchParams;
 
   return (
     <main className="grow flex items-center justify-center overflow-hidden">
-      <VerifyEmailHandler token={token} email={e} />
+      <VerifyEmailHandler token={token} email={email} />
     </main>
   );
 }

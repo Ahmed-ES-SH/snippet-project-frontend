@@ -7,6 +7,8 @@ import { LocaleType } from "../hooks/global/useLocale";
 import Navbar from "../components/website/Navbar";
 import Footer from "../components/website/Footer";
 import GridBackground from "../components/UI/GridBackground";
+import "@/app/lib/request-interceptor";
+import InterceptorsProvider from "../providers/InterceptorsProvider";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -29,8 +31,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = getTranslations(locale, "Home") as Record<string, Record<string, string>>;
-  const sharedMetaData = getSharedMetadata(locale, t.hero.headline, t.hero.description);
+  const t = getTranslations(locale, "Home") as Record<
+    string,
+    Record<string, string>
+  >;
+  const sharedMetaData = getSharedMetadata(
+    locale,
+    t.hero.headline,
+    t.hero.description,
+  );
 
   return {
     title: "SnippetVault | High-Performance Code Library",
@@ -53,9 +62,10 @@ export default async function MainLayout({
       className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <InterceptorsProvider />
         <GridBackground />
         <div className="relative z-10 flex flex-col min-h-full">
-          <Navbar locale={locale as LocaleType} />
+          <Navbar />
           {children}
           <Footer locale={locale as LocaleType} />
         </div>

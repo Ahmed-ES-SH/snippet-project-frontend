@@ -1,25 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import {
-  FaTerminal,
-  FaDesktop,
-  FaGlobe,
-  FaCloud,
-  FaComments,
-  FaCopy,
-  FaCheck,
-} from "react-icons/fa";
+import { FaCopy, FaCheck } from "react-icons/fa";
 import CLIHeroBackground from "./CLIBackground";
-
-const platforms = [
-  { id: "cli", label: "CLI", icon: FaTerminal, active: true },
-  { id: "desktop", label: "Desktop", icon: FaDesktop, active: false },
-  { id: "web", label: "Web", icon: FaGlobe, active: false },
-  { id: "cloud", label: "Cloud", icon: FaCloud, active: false, soon: true },
-  { id: "chat", label: "Chat", icon: FaComments, active: false, soon: true },
-];
+import Link from "next/link";
 
 export default function CliHero() {
   const [copied, setCopied] = useState(false);
@@ -52,30 +36,8 @@ export default function CliHero() {
           workflow.
         </p>
 
-        {/* Platform Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-          {platforms.map((platform) => {
-            const Icon = platform.icon;
-            return (
-              <button
-                key={platform.id}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  platform.active
-                    ? "bg-surface-container-high text-on-surface border border-outline-variant"
-                    : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{platform.label}</span>
-                {platform.soon && (
-                  <span className="text-xs bg-solar-orange/20 text-solar-orange px-2 py-0.5 rounded-full">
-                    Soon
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        {/* //////////////////////////////////////////// Platform Tabs */}
+        {/* <PlatformTabs /> */}
 
         {/* Install Command */}
         <div className="flex items-center gap-3 bg-surface-container-low border border-outline-variant rounded-lg px-5 py-3 mb-6 font-mono">
@@ -97,13 +59,13 @@ export default function CliHero() {
         </div>
 
         {/* View Installation Guide */}
-        <a
+        <Link
           href="#"
           className="text-on-surface-variant hover:text-solar-orange transition-colors flex items-center gap-2 text-sm"
         >
           View installation guide
           <span className="text-lg">→</span>
-        </a>
+        </Link>
       </div>
     </section>
   );

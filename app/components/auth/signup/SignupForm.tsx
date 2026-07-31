@@ -16,10 +16,16 @@ import {
   SignupTerms,
   SignupFooter,
 } from "./";
+import { ApiError } from "@/app/helpers/global/globalRequest";
+import { useState } from "react";
+import { Axios } from "@/app/lib/Client";
+import { AUTH_API } from "@/app/constants/auth.api";
+import { useRouter } from "next/navigation";
 
 const signupSchema = z
   .object({
-    username: z.string().min(1),
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
     email: z.email(),
     password: z.string().min(8),
     confirmPassword: z.string().min(1),
@@ -33,17 +39,22 @@ type SignupFormData = z.infer<typeof signupSchema>;
 
 export default function SignupForm() {
   const locale = useLocale();
+  const router = useRouter();
   const t = getTranslations(locale, "Signup") as Record<string, string>;
+
+  const [serverError, setServerError] = useState("");
 
   const {
     control,
     handleSubmit,
     register,
+
     formState: { isSubmitting },
   } = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
-      username: "",
+      firstName: "",
+      lastName: "",
       email: "",
       password: "",
       confirmPassword: "",
@@ -51,9 +62,19 @@ export default function SignupForm() {
     },
   });
 
-  const onSubmit = async () => {
-    // TODO: wire to actual auth action
-    await new Promise((r) => setTimeout(r, 1500));
+  const onSubmit = async (data: SignupFormData) => {
+    try {
+      const response = await Axios.post(AUTH_API.REGISTER, data);
+      if (response.status == 201) {
+        router.push(`/check-inbox?counter=true&email=${data.email}`);
+      }
+    } catch (error) {
+      if (error instanceof ApiError) {
+        setServerError(error.message);
+      } else {
+        setServerError("An unexpected error occurred. Please try again.");
+      }
+    }
   };
 
   return (
@@ -62,20 +83,37 @@ export default function SignupForm() {
         <AuthBrandHeader description={t.establishSecureArchive} />
 
         <form className="space-y-lg" onSubmit={handleSubmit(onSubmit)}>
-          <Controller
-            name="username"
-            control={control}
-            render={({ field, fieldState }) => (
-              <SignupUsernameField
-                error={fieldState.error}
-                value={field.value}
-                onChange={field.onChange}
-                label={t.systemUsername}
-                placeholder={t.usernamePlaceholder}
-                errorMessage={fieldState.error?.message}
-              />
-            )}
-          />
+          <div className="flex items-center gap-3 w-full">
+            <Controller
+              name="firstName"
+              control={control}
+              render={({ field, fieldState }) => (
+                <SignupUsernameField
+                  error={fieldState.error}
+                  value={field.value}
+                  onChange={field.onChange}
+                  label={t.systemUsername}
+                  placeholder={t.usernamePlaceholder}
+                  errorMessage={fieldState.error?.message}
+                />
+              )}
+            />
+
+            <Controller
+              name="lastName"
+              control={control}
+              render={({ field, fieldState }) => (
+                <SignupUsernameField
+                  error={fieldState.error}
+                  value={field.value}
+                  onChange={field.onChange}
+                  label={t.systemUsername}
+                  placeholder={t.usernamePlaceholder}
+                  errorMessage={fieldState.error?.message}
+                />
+              )}
+            />
+          </div>
 
           <Controller
             name="email"

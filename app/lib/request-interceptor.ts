@@ -1,0 +1,97 @@
+import { AUTH_API } from "../constants/auth.api";
+import { Axios } from "./Client";
+
+///////////////////////////////////////////////////////////////////
+////////////////////// CSRF Request Interceptor ///////////////////
+///////////////////////////////////////////////////////////////////
+// This interceptor ensures that every state-changing request
+// (POST, PUT, PATCH, DELETE) includes a valid CSRF token.
+//
+// Flow:
+// 1. Check if the request needs CSRF protection.
+// 2. Read the csrf_token from the browser cookies.
+// 3. If the cookie doesn't exist, request a new one from the backend.
+// 4. Attach the token to the X-CSRF-Token header.
+//
+///////////////////////////////////////////////////////////////////
+
+let csrfPromise: Promise<unknown> | null = null;
+
+Axios.interceptors.request.use(async (config) => {
+  /////////////////////////////////////////////////////////////////
+  ////////////////////// Check HTTP Method ////////////////////////
+  /////////////////////////////////////////////////////////////////
+  // CSRF protection is only required for requests that modify
+  // server state.
+  /////////////////////////////////////////////////////////////////
+
+  const method = config.method?.toUpperCase();
+
+  const needsCsrf =
+    method === "POST" ||
+    method === "PUT" ||
+    method === "PATCH" ||
+    method === "DELETE";
+
+  if (!needsCsrf) {
+    return config;
+  }
+
+  /////////////////////////////////////////////////////////////////
+  ////////////////////// Read Existing Token //////////////////////
+  /////////////////////////////////////////////////////////////////
+
+  let csrfToken = getCookie("csrf_token");
+
+  /////////////////////////////////////////////////////////////////
+  ////////////////////// Request New Token ////////////////////////
+  /////////////////////////////////////////////////////////////////
+  // Only request a new CSRF cookie if one doesn't already exist.
+  //
+  // csrfPromise prevents multiple simultaneous requests from
+  // fetching the CSRF cookie at the same time.
+  /////////////////////////////////////////////////////////////////
+
+  if (!csrfToken) {
+    if (!csrfPromise) {
+      csrfPromise = Axios.get(AUTH_API.CSRF).finally(() => {
+        csrfPromise = null;
+      });
+    }
+
+    await csrfPromise;
+
+    csrfToken = getCookie("csrf_token");
+  }
+
+  /////////////////////////////////////////////////////////////////
+  ////////////////////// Attach CSRF Header ///////////////////////
+  /////////////////////////////////////////////////////////////////
+
+  if (csrfToken) {
+    config.headers = config.headers ?? {};
+    config.headers["X-CSRF-Token"] = csrfToken;
+  }
+
+  return config;
+});
+
+///////////////////////////////////////////////////////////////////
+//////////////////////// Cookie Helper ////////////////////////////
+///////////////////////////////////////////////////////////////////
+// Reads a cookie by name from document.cookie.
+//
+// Returns:
+// - Cookie value if found.
+// - undefined otherwise.
+//
+///////////////////////////////////////////////////////////////////
+
+function getCookie(name: string): string | undefined {
+  const value = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith(`${name}=`))
+    ?.split("=")[1];
+
+  return value ? decodeURIComponent(value) : undefined;
+}

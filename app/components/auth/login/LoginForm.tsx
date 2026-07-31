@@ -13,9 +13,11 @@ import {
   LoginActions,
   LoginSocialButtons,
 } from "./";
-import { login } from "@/app/helpers/website/login.helper";
-import { ApiError } from "@/app/helpers/global/globalRequest";
 import { useTranslation } from "@/app/hooks/global/useTranslation";
+import { AUTH_API } from "@/app/constants/auth.api";
+import { Axios } from "@/app/lib/Client";
+import { useRouter } from "next/navigation";
+import { AuthSlice } from "@/app/store/AuthSlice";
 
 const loginSchema = z.object({
   email: z.email(),
@@ -26,6 +28,8 @@ const loginSchema = z.object({
 export type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
+  const router = useRouter();
+  const { setUser } = AuthSlice();
   const t = useTranslation("Login");
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -40,31 +44,31 @@ export default function LoginForm() {
   });
 
   const onSubmit = async (data: LoginFormData) => {
-    setServerError(null);
     try {
-      await login(data);
-    } catch (error) {
-      if (error instanceof ApiError) {
-        setServerError(error.message);
-      } else {
-        setServerError("An unexpected error occurred. Please try again.");
+      const response = await Axios.post(AUTH_API.LOGIN, data);
+      if (response.status == 201) {
+        const user = response.data.user;
+        router.push("/");
+        setUser(user ?? null);
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      if (error?.status == 409) {
+        setServerError("The Email is Not Verifing , check your inbox");
+        setTimeout(() => {
+          router.push(`/check-inbox?email=${data.email}`);
+        }, 800);
+      }
+
+      if (error?.status == 403) {
+        setServerError("Your Account is Banned , conatch with the support");
+      }
+
+      if (error?.status == 401) {
+        setServerError("INVALID CREDENTIALS");
       }
     }
   };
-
-  // const onSubmit = async (data: LoginFormData) => {
-  //   try {
-  //     await api.get(AUTH_API.CSRF);
-  //     const response = await api.post(AUTH_API.LOGIN, data);
-  //     console.log(response);
-  //   } catch (error) {
-  //     if (error instanceof ApiError) {
-  //       setServerError(error.message);
-  //     } else {
-  //       setServerError("An unexpected error occurred. Please try again.");
-  //     }
-  //   }
-  // };
 
   return (
     <section className="flex-1  flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-surface-lowest">
